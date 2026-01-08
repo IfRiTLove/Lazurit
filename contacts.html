@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакти - LAZURIT</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+  <header></header>
+  <section class="baner">
+    <img src="assets/images/Abstract_Design.png" alt="контакти" class="baner__img" style="object-position: center;">
+    <div class="baner__text">
+      <h1>Контакти</h1>
+      <h5>Зв'яжіться з нами для отримання консультації та послуг</h5>
+    </div>
+  </section>
+
+  <section class="info-text">
+    <div class="container">
+      <h6>Зв'язатися з нами</h6>
+      <p>Маєте питання щодо сертифікації, ліцензування чи професійної атестації? Наша команда експертів
+        готова надати вам повну консультацію та допомогти з будь-якими питаннями. Заповніть форму нижче
+        або скористайтеся контактною інформацією.</p>
+    </div>
+  </section>
+
+  <section class="contacts-section">
+    <div class="contacts-container">
+      <div class="contact-form-section">
+        <h2>Форма зворотного зв'язку</h2>
+        <form id="contactForm" class="contact-form">
+          <div class="form-group">
+            <input type="text" id="name" name="name" placeholder="Ім'я *" required>
+            <span class="error-message" id="nameError"></span>
+          </div>
+
+          <div class="form-group">
+            <input type="email" id="email" name="email" placeholder="Email *" required>
+            <span class="error-message" id="emailError"></span>
+          </div>
+
+          <div class="form-group">
+            <input type="tel" id="phone" name="phone" placeholder="Телефон * (+380)" required>
+            <span class="error-message" id="phoneError"></span>
+          </div>
+
+          <div class="form-group">
+            <textarea id="message" name="message" rows="5" placeholder="Повідомлення"></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">Надіслати повідомлення</button>
+          <div id="successMessage" class="success-message" style="display: none;">
+            Дякуємо! Ваше повідомлення надіслано успішно.
+          </div>
+        </form>
+      </div>
+
+      <div class="contact-info-section">
+        <div class="contact-info-card">
+          <h3>Контактна інформація</h3>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <img src="assets/images/star.png" alt="phone">
+            </div>
+            <div class="contact-details">
+              <p class="contact-label">Телефон</p>
+              <a href="tel:+380501234567">+38 (050) 123-45-67</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <img src="assets/images/star.png" alt="email">
+            </div>
+            <div class="contact-details">
+              <p class="contact-label">Email</p>
+              <a href="mailto:info@lazurit.ua">info@lazurit.ua</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <img src="assets/images/star.png" alt="location">
+            </div>
+            <div class="contact-details">
+              <p class="contact-label">Місто</p>
+              <p>Київ, Україна</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <img src="assets/images/star.png" alt="work">
+            </div>
+            <div class="contact-details">
+              <p class="contact-label">Графік роботи</p>
+              <p>Пн-Пт: 9:00 - 18:00</p>
+              <p>Сб-Нд: вихідний</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-placeholder">
+          <div class="map-content">
+            <img src="assets/images/star.png" alt="map marker" class="map-icon">
+            <h4>Наша адреса</h4>
+            <p>Київ, вул. Хрещатик, 1</p>
+            <p class="map-note">* Інтерактивна карта Google Maps буде додана після налаштування API</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer></footer>
+
+  <!-- header and footer  -->
+  <script>
+    async function includeHTML(selector, file) {
+      const el = document.querySelector(selector);
+      if (el) {
+        const res = await fetch(file);
+        if (res.ok) {
+          el.innerHTML = await res.text();
+        } else {
+          el.innerHTML = `<p>Не вдалося завантажити ${file}</p>`;
+        }
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      includeHTML("header", "header.html");
+      includeHTML("footer", "footer.html");
+    });
+  </script>
+
+  <!-- Form validation -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById('contactForm');
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      const phoneInput = document.getElementById('phone');
+      const successMessage = document.getElementById('successMessage');
+
+      // Error elements
+      const nameError = document.getElementById('nameError');
+      const emailError = document.getElementById('emailError');
+      const phoneError = document.getElementById('phoneError');
+
+      // Validation functions
+      function validateName(name) {
+        if (!name.trim()) {
+          return 'Ім\'я обов\'язкове для заповнення';
+        }
+        if (name.trim().length < 2) {
+          return 'Ім\'я має містити мінімум 2 символи';
+        }
+        return '';
+      }
+
+      function validateEmail(email) {
+        if (!email.trim()) {
+          return 'Email обов\'язковий для заповнення';
+        }
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          return 'Введіть коректну email адресу';
+        }
+        return '';
+      }
+
+      function validatePhone(phone) {
+        if (!phone.trim()) {
+          return 'Телефон обов\'язковий для заповнення';
+        }
+        // Check if phone starts with +380 and has correct format
+        const phoneRegex = /^\+380\d{9}$/;
+        if (!phoneRegex.test(phone.replace(/\s/g, ''))) {
+          return 'Телефон має бути у форматі +380XXXXXXXXX';
+        }
+        return '';
+      }
+
+      function showError(element, message) {
+        element.textContent = message;
+        element.style.display = message ? 'block' : 'none';
+      }
+
+      function clearErrors() {
+        showError(nameError, '');
+        showError(emailError, '');
+        showError(phoneError, '');
+      }
+
+      // Format phone input
+      phoneInput.addEventListener('input', (e) => {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.startsWith('380')) {
+          value = '+' + value;
+        } else if (value.startsWith('0')) {
+          value = '+38' + value;
+        } else if (!value.startsWith('380') && value.length > 0) {
+          value = '+380' + value;
+        }
+        e.target.value = value.substring(0, 13); // Limit to +380XXXXXXXXX
+      });
+
+      // Real-time validation
+      nameInput.addEventListener('blur', () => {
+        const error = validateName(nameInput.value);
+        showError(nameError, error);
+      });
+
+      emailInput.addEventListener('blur', () => {
+        const error = validateEmail(emailInput.value);
+        showError(emailError, error);
+      });
+
+      phoneInput.addEventListener('blur', () => {
+        const error = validatePhone(phoneInput.value);
+        showError(phoneError, error);
+      });
+
+      // Form submission
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        clearErrors();
+
+        const nameErrorMsg = validateName(nameInput.value);
+        const emailErrorMsg = validateEmail(emailInput.value);
+        const phoneErrorMsg = validatePhone(phoneInput.value);
+
+        showError(nameError, nameErrorMsg);
+        showError(emailError, emailErrorMsg);
+        showError(phoneError, phoneErrorMsg);
+
+        if (!nameErrorMsg && !emailErrorMsg && !phoneErrorMsg) {
+          // Form is valid, show success message
+          successMessage.style.display = 'block';
+          form.reset();
+
+          // Hide success message after 5 seconds
+          setTimeout(() => {
+            successMessage.style.display = 'none';
+          }, 5000);
+        }
+      });
+    });
+
+    // Mobile menu functionality
+    function initMobileMenu() {
+      const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+      const mobileMenu = document.querySelector('.mobile-menu');
+      const mobileMenuLinks = document.querySelectorAll('.mobile-nav a');
+
+      if (mobileMenuBtn && mobileMenu) {
+        // Toggle mobile menu
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenuBtn.classList.toggle('active');
+          mobileMenuBtn.classList.toggle('active');
+          mobileMenu.classList.toggle('active');
+
+          // Prevent body scroll when menu is open
+          document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
+        });
+
+        // Close menu when clicking on a link
+        mobileMenuLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenuBtn.classList.remove('active');
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = 'auto';
+          });
+        });
+
+        // Close menu when clicking outside
+        mobileMenu.addEventListener('click', (e) => {
+          if (e.target === mobileMenu) {
+            mobileMenuBtn.classList.remove('active');
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = 'auto';
+          }
+        });
+      }
+    }
+
+    // Initialize mobile menu after header is loaded
+    document.addEventListener("DOMContentLoaded", () => {
+      // Wait for header to load, then initialize mobile menu
+      setTimeout(() => {
+        initMobileMenu();
+      }, 100);
+    });
+
+    // Modal functionality
+    function openModal() {
+      const modal = document.getElementById('contactModal');
+      modal.style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('contactModal');
+      modal.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const modal = document.getElementById('contactModal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+
+    // Modal form validation
+    document.addEventListener("DOMContentLoaded", () => {
+      const modalForm = document.getElementById('modalContactForm');
+      const modalNameInput = document.getElementById('modalName');
+      const modalEmailInput = document.getElementById('modalEmail');
+      const modalPhoneInput = document.getElementById('modalPhone');
+      const modalSuccessMessage = document.getElementById('modalSuccessMessage');
+
+      // Error elements
+      const modalNameError = document.getElementById('modalNameError');
+      const modalEmailError = document.getElementById('modalEmailError');
+      const modalPhoneError = document.getElementById('modalPhoneError');
+
+      // Validation functions
+      function validateName(name) {
+        if (!name.trim()) {
+          return 'Ім\'я обов\'язкове для заповнення';
+        }
+        if (name.trim().length < 2) {
+          return 'Ім\'я має містити мінімум 2 символи';
+        }
+        return '';
+      }
+
+      function validateEmail(email) {
+        if (!email.trim()) {
+          return 'Email обов\'язковий для заповнення';
+        }
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          return 'Введіть коректну email адресу';
+        }
+        return '';
+      }
+
+      function validatePhone(phone) {
+        if (!phone.trim()) {
+          return 'Телефон обов\'язковий для заповнення';
+        }
+        const phoneRegex = /^\+380\d{9}$/;
+        if (!phoneRegex.test(phone.replace(/\s/g, ''))) {
+          return 'Телефон має бути у форматі +380XXXXXXXXX';
+        }
+        return '';
+      }
+
+      function showError(element, message) {
+        element.textContent = message;
+        element.style.display = message ? 'block' : 'none';
+      }
+
+      function clearErrors() {
+        showError(modalNameError, '');
+        showError(modalEmailError, '');
+        showError(modalPhoneError, '');
+      }
+
+      // Format phone input
+      modalPhoneInput.addEventListener('input', (e) => {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.startsWith('380')) {
+          value = '+' + value;
+        } else if (value.startsWith('0')) {
+          value = '+38' + value;
+        } else if (!value.startsWith('380') && value.length > 0) {
+          value = '+38' + value;
+        }
+        e.target.value = value.substring(0, 13);
+      });
+
+      // Modal form submission
+      modalForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        clearErrors();
+
+        const nameErrorMsg = validateName(modalNameInput.value);
+        const emailErrorMsg = validateEmail(modalEmailInput.value);
+        const phoneErrorMsg = validatePhone(modalPhoneInput.value);
+
+        showError(modalNameError, nameErrorMsg);
+        showError(modalEmailError, emailErrorMsg);
+        showError(modalPhoneError, phoneErrorMsg);
+
+        if (!nameErrorMsg && !emailErrorMsg && !phoneErrorMsg) {
+          modalSuccessMessage.style.display = 'block';
+          modalForm.reset();
+
+          setTimeout(() => {
+            modalSuccessMessage.style.display = 'none';
+            closeModal();
+          }, 3000);
+        }
+      });
+    });
+  </script>
+
+  <!-- Modal Window -->
+  <div id="contactModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Зв'язатися з нами</h2>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="modalContactForm" class="modal-form">
+          <div class="form-group">
+            <input type="text" id="modalName" name="name" placeholder="Ім'я *" required>
+            <span class="error-message" id="modalNameError"></span>
+          </div>
+
+          <div class="form-group">
+            <input type="email" id="modalEmail" name="email" placeholder="Email *" required>
+            <span class="error-message" id="modalEmailError"></span>
+          </div>
+
+          <div class="form-group">
+            <input type="tel" id="modalPhone" name="phone" placeholder="Телефон * (+380)" required>
+            <span class="error-message" id="modalPhoneError"></span>
+          </div>
+
+          <div class="form-group">
+            <textarea id="modalMessage" name="message" rows="4" placeholder="Опишіть ваше питання або запит"></textarea>
+          </div>
+
+          <button type="submit" class="modal-submit-btn">Надіслати повідомлення</button>
+          <div id="modalSuccessMessage" class="success-message" style="display: none;">
+            Дякуємо! Ваше повідомлення надіслано успішно.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

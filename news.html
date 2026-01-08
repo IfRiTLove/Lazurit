@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Новини - LAZURIT</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+  <header></header>
+  <section class="baner">
+    <img src="assets/images/Abstract_Design.png" alt="новини" class="baner__img" style="object-position: center;">
+    <div class="baner__text">
+      <h1>Новини</h1>
+      <h5>Останні новини та оновлення від компанії ЛазуритСертифік</h5>
+    </div>
+  </section>
+
+  <section class="info-text">
+    <div class="container">
+      <h6>Новини компанії</h6>
+      <p>Слідкуйте за останніми новинами, оновленнями законодавства та важливими подіями у сфері сертифікації,
+        ліцензування та професійної атестації. Ми регулярно інформуємо про зміни у нормативній базі, нові послуги
+        та успішні проекти наших клієнтів.</p>
+    </div>
+  </section>
+
+  <section class="news-section">
+    <div class="container">
+      <h2>Останні новини</h2>
+      <div class="news-grid">
+        <div class="news-card">
+          <div class="news-date">15 грудня 2025</div>
+          <h3 class="news-title">Оновлення законодавства у сфері сертифікації</h3>
+          <p class="news-description">Набрали чинності нові вимоги до сертифікації продукції. Наша команда експертів
+            вже підготувала комплексні рішення для адаптації до нових стандартів.</p>
+          <a href="#" class="news-btn">Читати далі <img src="assets/images/Stroke.png" alt="більше"></a>
+        </div>
+
+        <div class="news-card">
+          <div class="news-date">10 грудня 2025</div>
+          <h3 class="news-title">Розширення партнерської мережі</h3>
+          <p class="news-description">Компанія ЛазуритСертифік підписала договори про співпрацю з провідними
+            європейськими аудиторами. Це дозволить надавати послуги найвищої якості.</p>
+          <a href="#" class="news-btn">Читати далі <img src="assets/images/Stroke.png" alt="більше"></a>
+        </div>
+
+        <div class="news-card">
+          <div class="news-date">5 грудня 2025</div>
+          <h3 class="news-title">Новий сервіс професійної атестації</h3>
+          <p class="news-description">Запустили прискорену процедуру атестації фахівців. Тепер отримання
+            кваліфікаційних сертифікатів займає мінімум часу та зусиль.</p>
+          <a href="#" class="news-btn">Читати далі <img src="assets/images/Stroke.png" alt="більше"></a>
+        </div>
+
+        <div class="news-card">
+          <div class="news-date">28 листопада 2025</div>
+          <h3 class="news-title">Успішне завершення великого проекту</h3>
+          <p class="news-description">Наша команда успішно супроводила сертифікацію продукції для одного з
+            найбільших виробників медичного обладнання в Україні.</p>
+          <a href="#" class="news-btn">Читати далі <img src="assets/images/Stroke.png" alt="більше"></a>
+        </div>
+
+        <div class="news-card">
+          <div class="news-date">20 листопада 2025</div>
+          <h3 class="news-title">Семінар з європейських стандартів якості</h3>
+          <p class="news-description">Провели навчальний семінар для підприємців щодо впровадження систем
+            менеджменту якості відповідно до стандартів ДСТУ EN ISO 9001:2018.</p>
+          <a href="#" class="news-btn">Читати далі <img src="assets/images/Stroke.png" alt="більше"></a>
+        </div>
+
+        <div class="news-card">
+          <div class="news-date">15 листопада 2025</div>
+          <h3 class="news-title">Розвиток цифрових послуг</h3>
+          <p class="news-description">Запустили онлайн-платформу для відстеження статусу заявок та отримання
+            консультацій. Це значно спростило взаємодію з клієнтами.</p>
+          <a href="#" class="news-btn">Читати далі <img src="assets/images/Stroke.png" alt="більше"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer></footer>
+
+  <!-- header and footer  -->
+  <script>
+    async function includeHTML(selector, file) {
+      const el = document.querySelector(selector);
+      if (el) {
+        const res = await fetch(file);
+        if (res.ok) {
+          el.innerHTML = await res.text();
+        } else {
+          el.innerHTML = `<p>Не вдалося завантажити ${file}</p>`;
+        }
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      includeHTML("header", "header.html");
+      includeHTML("footer", "footer.html");
+    });
+
+    // Mobile menu functionality
+    function initMobileMenu() {
+      const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+      const mobileMenu = document.querySelector('.mobile-menu');
+      const mobileMenuLinks = document.querySelectorAll('.mobile-nav a');
+
+      if (mobileMenuBtn && mobileMenu) {
+        // Toggle mobile menu
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenuBtn.classList.toggle('active');
+          mobileMenu.classList.toggle('active');
+
+          // Prevent body scroll when menu is open
+          document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
+        });
+
+        // Close menu when clicking on a link
+        mobileMenuLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenuBtn.classList.remove('active');
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = 'auto';
+          });
+        });
+
+        // Close menu when clicking outside
+        mobileMenu.addEventListener('click', (e) => {
+          if (e.target === mobileMenu) {
+            mobileMenuBtn.classList.remove('active');
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = 'auto';
+          }
+        });
+      }
+    }
+
+    // Initialize mobile menu after header is loaded
+    document.addEventListener("DOMContentLoaded", () => {
+      // Wait for header to load, then initialize mobile menu
+      setTimeout(() => {
+        initMobileMenu();
+      }, 100);
+    });
+
+    // Modal functionality
+    function openModal() {
+      const modal = document.getElementById('contactModal');
+      modal.style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('contactModal');
+      modal.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const modal = document.getElementById('contactModal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+
+    // Modal form validation
+    document.addEventListener("DOMContentLoaded", () => {
+      const modalForm = document.getElementById('modalContactForm');
+      const modalNameInput = document.getElementById('modalName');
+      const modalEmailInput = document.getElementById('modalEmail');
+      const modalPhoneInput = document.getElementById('modalPhone');
+      const modalSuccessMessage = document.getElementById('modalSuccessMessage');
+
+      // Error elements
+      const modalNameError = document.getElementById('modalNameError');
+      const modalEmailError = document.getElementById('modalEmailError');
+      const modalPhoneError = document.getElementById('modalPhoneError');
+
+      // Validation functions
+      function validateName(name) {
+        if (!name.trim()) {
+          return 'Ім\'я обов\'язкове для заповнення';
+        }
+        if (name.trim().length < 2) {
+          return 'Ім\'я має містити мінімум 2 символи';
+        }
+        return '';
+      }
+
+      function validateEmail(email) {
+        if (!email.trim()) {
+          return 'Email обов\'язковий для заповнення';
+        }
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          return 'Введіть коректну email адресу';
+        }
+        return '';
+      }
+
+      function validatePhone(phone) {
+        if (!phone.trim()) {
+          return 'Телефон обов\'язковий для заповнення';
+        }
+        const phoneRegex = /^\+380\d{9}$/;
+        if (!phoneRegex.test(phone.replace(/\s/g, ''))) {
+          return 'Телефон має бути у форматі +380XXXXXXXXX';
+        }
+        return '';
+      }
+
+      function showError(element, message) {
+        element.textContent = message;
+        element.style.display = message ? 'block' : 'none';
+      }
+
+      function clearErrors() {
+        showError(modalNameError, '');
+        showError(modalEmailError, '');
+        showError(modalPhoneError, '');
+      }
+
+      // Format phone input
+      modalPhoneInput.addEventListener('input', (e) => {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.startsWith('380')) {
+          value = '+' + value;
+        } else if (value.startsWith('0')) {
+          value = '+38' + value;
+        } else if (!value.startsWith('380') && value.length > 0) {
+          value = '+38' + value;
+        }
+        e.target.value = value.substring(0, 13);
+      });
+
+      // Modal form submission
+      modalForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        clearErrors();
+
+        const nameErrorMsg = validateName(modalNameInput.value);
+        const emailErrorMsg = validateEmail(modalEmailInput.value);
+        const phoneErrorMsg = validatePhone(modalPhoneInput.value);
+
+        showError(modalNameError, nameErrorMsg);
+        showError(modalEmailError, emailErrorMsg);
+        showError(modalPhoneError, phoneErrorMsg);
+
+        if (!nameErrorMsg && !emailErrorMsg && !phoneErrorMsg) {
+          modalSuccessMessage.style.display = 'block';
+          modalForm.reset();
+
+          setTimeout(() => {
+            modalSuccessMessage.style.display = 'none';
+            closeModal();
+          }, 3000);
+        }
+      });
+    });
+  </script>
+
+  <!-- Modal Window -->
+  <div id="contactModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Зв'язатися з нами</h2>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="modalContactForm" class="modal-form">
+          <div class="form-group">
+            <input type="text" id="modalName" name="name" placeholder="Ім'я *" required>
+            <span class="error-message" id="modalNameError"></span>
+          </div>
+
+          <div class="form-group">
+            <input type="email" id="modalEmail" name="email" placeholder="Email *" required>
+            <span class="error-message" id="modalEmailError"></span>
+          </div>
+
+          <div class="form-group">
+            <input type="tel" id="modalPhone" name="phone" placeholder="Телефон * (+380)" required>
+            <span class="error-message" id="modalPhoneError"></span>
+          </div>
+
+          <div class="form-group">
+            <textarea id="modalMessage" name="message" rows="4" placeholder="Опишіть ваше питання або запит"></textarea>
+          </div>
+
+          <button type="submit" class="modal-submit-btn">Надіслати повідомлення</button>
+          <div id="modalSuccessMessage" class="success-message" style="display: none;">
+            Дякуємо! Ваше повідомлення надіслано успішно.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
